@@ -1,0 +1,14 @@
+# Node.js
+node_modules/
+dist/
+.env
+
+# React Native
+mobile/node_modules/
+mobile/android/
+mobile/ios/
+*.log
+
+# Docker
+.dockerignore
+docker-compose.override.yml

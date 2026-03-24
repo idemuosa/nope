@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: dynamic-chat-backend
+    env: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: node index.js
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+
+  # Optional: Deployment for the Django App
+  # - type: web
+  #   name: social-feed-web
+  #   env: python
+  #   buildCommand: pip install -r requirements.txt && python manage.py migrate
+  #   startCommand: gunicorn Post.wsgi:application
