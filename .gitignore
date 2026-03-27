@@ -1,14 +1,26 @@
-# Node.js
 node_modules/
 dist/
+build/
 .env
-
-# React Native
-mobile/node_modules/
-mobile/android/
-mobile/ios/
 *.log
-
-# Docker
-.dockerignore
-docker-compose.override.yml
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+# React Native specific
+ios/Pods/
+ios/build/
+android/app/build/
+android/build/
+android/app/src/main/assets/
+# Python specific
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+ENV/
+# Other
+.idea/
+.vscode/
+db.sqlite3
+media/

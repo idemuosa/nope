@@ -1,13 +1,15 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
-from .models import UserStatus, ChatGroup, ChatMessage, MessageReaction, Post, Like, Comment
+from .models import UserStatus, ChatGroup, ChatMessage, MessageReaction, Post, Like, Comment, Notification
 
 User = get_user_model()
 
 class UserSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, required=False)
+
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'profile_image', 'first_name', 'last_name']
+        fields = ['id', 'username', 'email', 'password', 'profile_image', 'first_name', 'last_name']
 
 class UserStatusSerializer(serializers.ModelSerializer):
     user = UserSerializer(read_only=True)
@@ -58,3 +60,11 @@ class PostSerializer(serializers.ModelSerializer):
     class Meta:
         model = Post
         fields = ['id', 'user', 'image', 'caption', 'created_at', 'likes_count', 'comments']
+
+class NotificationSerializer(serializers.ModelSerializer):
+    sender = UserSerializer(read_only=True)
+    post_id = serializers.PrimaryKeyRelatedField(source='post', read_only=True)
+    
+    class Meta:
+        model = Notification
+        fields = ['id', 'recipient', 'sender', 'notification_type', 'post_id', 'message', 'is_read', 'created_at']

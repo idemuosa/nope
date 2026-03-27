@@ -7,7 +7,9 @@ from .api_views import (
     ChatMessageViewSet, 
     PostViewSet, 
     LikeViewSet, 
-    CommentViewSet
+    CommentViewSet,
+    NotificationViewSet,
+    MessageReactionViewSet
 )
 
 router = DefaultRouter()
@@ -18,6 +20,8 @@ router.register(r'chat-messages', ChatMessageViewSet)
 router.register(r'posts', PostViewSet)
 router.register(r'likes', LikeViewSet)
 router.register(r'comments', CommentViewSet)
+router.register(r'notifications', NotificationViewSet)
+router.register(r'message-reactions', MessageReactionViewSet)
 
 urlpatterns = [
     path('', include(router.urls)),

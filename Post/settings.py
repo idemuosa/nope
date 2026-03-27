@@ -165,3 +165,9 @@ REST_FRAMEWORK = {
 CORS_ALLOW_ALL_ORIGINS = True  # In production, specify allowed domains.
 CORS_ALLOW_CREDENTIALS = True
 
+# CSRF TRUSTED ORIGINS
+CSRF_TRUSTED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+

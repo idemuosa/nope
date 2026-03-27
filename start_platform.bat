@@ -8,6 +8,9 @@ start powershell -NoExit -Command "cd server; node index.js"
 echo 📱 Starting Mobile App (Web)...
 start powershell -NoExit -Command "cd mobile; npx expo start --web"
 
+echo 🌐 Starting Web Frontend...
+start powershell -NoExit -Command "cd frontend; npm install; npm run dev"
+
 echo 🌐 Starting Social Feed...
 start powershell -NoExit -Command ".\.venv\Scripts\activate; python manage.py runserver"
 

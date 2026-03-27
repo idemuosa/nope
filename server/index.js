@@ -23,7 +23,14 @@ app.use(tenantResolver);
 
 // Routes
 const authRoutes = require('./routes/auth');
+const analyticsRoutes = require('./routes/analytics');
+const postRoutes = require('./routes/posts');
+const socialRoutes = require('./routes/social');
 app.use('/auth', authRoutes);
+app.use('/analytics', analyticsRoutes);
+app.use('/posts', postRoutes);
+app.use('/social', socialRoutes);
+app.use('/uploads', express.static('uploads'));
 
 app.get('/', (req, res) => {
     res.send(`Dynamic Multi-Tenant Chat Server - Company: ${req.companyId || 'Global'}`);
@@ -41,10 +48,6 @@ io.on('connection', (socket) => {
     
     // Join user-specific room for private messages
     if (userId) socket.join(`user_${userId}`);
-
-const { triggerPushNotification } = require('./services/notifications');
-
-// ... other code ...
 
     // Handle Messages
     socket.on('message', (data) => {
@@ -65,6 +68,31 @@ const { triggerPushNotification } = require('./services/notifications');
         io.to(`user_${data.to}`).emit('webrtc-signal', {
             from: userId,
             signal: data.signal
+        });
+    });
+
+    // Typing Indicator
+    socket.on('typing', (data) => {
+        io.to(`user_${data.to}`).emit('typing', {
+            from: userId,
+            isTyping: data.isTyping
+        });
+    });
+
+    // Social Reactions & Message Actions
+    socket.on('reaction', (data) => {
+        const targetRoom = data.to ? `user_${data.to}` : `company_${companyId}`;
+        io.to(targetRoom).emit('reaction', {
+            messageId: data.messageId,
+            emoji: data.emoji,
+            from: userId
+        });
+    });
+
+    socket.on('delete-message', (data) => {
+        io.to(`user_${data.to}`).emit('delete-message', {
+            messageId: data.messageId,
+            from: userId
         });
     });
 
